@@ -1,6 +1,6 @@
 [package]
 name = "memoc"
-version = "1.0.1"
+version = "1.1.0"
 edition = "2024"
 description = "A small, opinionated static site builder for plain Markdown folders"
 
