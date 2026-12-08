@@ -1,6 +1,8 @@
 use crate::site::{Node, Site, escape, relative_url};
 use std::{collections::HashSet, fmt::Write};
 
+const SIDEBAR_SCRIPT: &str = include_str!("sidebar.js");
+
 pub fn page(site: &Site, node: &Node, body: &str) -> String {
     let title = escape(&node.title);
     let site_title = escape(&site.nodes[0].title);
@@ -34,7 +36,7 @@ pub fn page(site: &Site, node: &Node, body: &str) -> String {
         content.push_str("</ul></section>\n");
     }
     format!(
-        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title} · {site_title}</title>\n<link rel=\"stylesheet\" href=\"{}\">\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n<aside>\n<a class=\"site-title\" href=\"{}\">{site_title}</a>\n<nav class=\"desktop-nav\" aria-label=\"Site\">{navigation}</nav>\n<details class=\"mobile-nav\"><summary>Navigation</summary><nav aria-label=\"Site\">{navigation}</nav></details>\n</aside>\n<main id=\"main\" tabindex=\"-1\">\n<nav class=\"breadcrumbs\" aria-label=\"Breadcrumbs\">{}</nav>\n{content}</main>\n</body>\n</html>\n",
+        "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>{title} · {site_title}</title>\n<link rel=\"stylesheet\" href=\"{}\">\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n<aside>\n<a class=\"site-title\" href=\"{}\">{site_title}</a>\n<nav class=\"desktop-nav\" aria-label=\"Site\">{navigation}</nav>\n<details class=\"mobile-nav\"><summary>Navigation</summary><nav aria-label=\"Site\">{navigation}</nav></details>\n</aside>\n<script>\n{SIDEBAR_SCRIPT}</script>\n<main id=\"main\" tabindex=\"-1\">\n<nav class=\"breadcrumbs\" aria-label=\"Breadcrumbs\">{}</nav>\n{content}</main>\n</body>\n</html>\n",
         escape(&relative_url(&node.route, "_memoc.css")),
         escape(&relative_url(&node.route, "")),
         breadcrumbs.join(" <span aria-hidden=\"true\">/</span> ")

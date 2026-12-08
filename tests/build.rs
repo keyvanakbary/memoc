@@ -74,6 +74,17 @@ fn folders_work_without_index_files() {
 }
 
 #[test]
+fn pages_inline_the_sidebar_script_once() {
+    let f = Fixture::new();
+    f.write("guide.md", "# Guide");
+    f.build();
+    let html = f.html("guide/index.html");
+    assert_eq!(html.matches("<script>").count(), 1);
+    assert!(html.find("</aside>").unwrap() < html.find("<script>").unwrap());
+    assert!(html.contains("sessionStorage"));
+}
+
+#[test]
 fn readme_precedes_children_and_is_not_a_child() {
     let f = Fixture::new();
     f.write("README.md", "# My home\n\nAn introduction.");

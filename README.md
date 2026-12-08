@@ -115,4 +115,4 @@ Folders define the hierarchy and navigation. Every folder gets a page that lists
 
 Images and downloads are copied unchanged. Relative Markdown links are rewritten to their generated URLs. Dot-prefixed and underscore-prefixed entries are ignored.
 
-The output is plain HTML and CSS, with no browser JavaScript.
+The output is plain HTML and CSS. A small inline script keeps the sidebar where it was when you follow one of its links; without JavaScript, the sidebar simply starts at the top.
