@@ -19,7 +19,7 @@ pub fn page(site: &Site, node: &Node, body: &str) -> String {
         writeln!(content, "<h1>{title}</h1>").unwrap();
     }
     content.push_str(body);
-    if node.folder {
+    if node.folder && !node.children.is_empty() {
         content.push_str(
             "<section class=\"children\" aria-label=\"Contents\"><h2>Contents</h2><ul>\n",
         );

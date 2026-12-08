@@ -68,10 +68,9 @@ fn folders_work_without_index_files() {
     assert!(main_content(&f.html("index.html")).contains("href=\"manuals/\""));
     assert!(main_content(&f.html("manuals/index.html")).contains("href=\"oven/\">Oven"));
     assert!(f.html("manuals/oven/index.html").contains("Instructions."));
-    assert!(
-        f.html("empty/index.html")
-            .contains("<h2>Contents</h2><ul>\n</ul>")
-    );
+    let empty = f.html("empty/index.html");
+    assert!(empty.contains("<h1>empty</h1>"));
+    assert!(!empty.contains("Contents"));
 }
 
 #[test]

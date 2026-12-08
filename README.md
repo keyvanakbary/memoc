@@ -111,7 +111,7 @@ docs/
     syntax.md        → /reference/syntax/
 ```
 
-Folders define the hierarchy and navigation. Every folder gets a page listing its children; an optional `README.md` appears before that list. Titles come from the first H1 or the filename.
+Folders define the hierarchy and navigation. Every folder gets a page that lists its children, if it has any; an optional `README.md` appears before that list. Titles come from the first H1 or the filename.
 
 Images and downloads are copied unchanged. Relative Markdown links are rewritten to their generated URLs. Dot-prefixed and underscore-prefixed entries are ignored.
 
