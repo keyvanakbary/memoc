@@ -11,7 +11,10 @@ aside ul ul { margin: .35rem 0 .5rem .65rem; padding-left: .75rem; border-left: 
 aside li { margin: .35rem 0; }
 aside nav a { display: block; text-decoration: none; padding: .2rem .4rem; border-radius: .2rem; font-size: .92rem; }
 [aria-current="page"] { font-weight: 650; background: #e9eee7; color: #233b2c; }
-main { margin-left: 17rem; max-width: 57rem; padding: 2.5rem 4rem 5rem; overflow-wrap: anywhere; }
+main { margin-left: 17rem; max-width: 84rem; padding: 2.5rem 4rem 5rem; overflow-wrap: anywhere; }
+/* Prose keeps a readable measure; tables may use the rest of the window. */
+main > * { max-width: 49rem; }
+main > table { max-width: 100%; }
 main:focus { outline: none; }
 .breadcrumbs { font-size: .85rem; color: #73766d; margin-bottom: 1.5rem; }
 .breadcrumbs span { padding: 0 .5rem; }
@@ -28,6 +31,8 @@ pre code { padding: 0; }
 blockquote { border-left: 3px solid #d9ddd6; margin-left: 0; padding-left: 1rem; color: #64675f; }
 table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; }
 th, td { text-align: left; border: 1px solid #deded6; padding: .5rem .8rem; }
+/* Breaking anywhere would let columns shrink to a single character. */
+th, td, :is(th, td) a { overflow-wrap: break-word; }
 hr { border: 0; border-top: 1px solid #e6e6df; margin: 2rem 0; }
 .children { border-top: 1px solid #e6e6df; margin-top: 2.5rem; padding-top: .5rem; }
 .children h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #6c7065; }
@@ -48,5 +53,6 @@ hr { border: 0; border-top: 1px solid #e6e6df; margin: 2rem 0; }
 }
 @media print {
   aside, .skip, .breadcrumbs { display: none; }
-  main { margin: 0; max-width: none; padding: 0; }
+  main, main > * { max-width: none; }
+  main { margin: 0; padding: 0; }
 }
